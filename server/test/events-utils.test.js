@@ -31,7 +31,7 @@ test("event data opens Arabic class registration and keeps five placeholders clo
   assert.equal(arabic.priceInCents, 1100);
   assert.equal(arabic.monthlyPriceInCents, 4000);
   assert.equal(arabic.capacityPerSession, 15);
-  assert.equal(arabic.firstSessionDate, "2026-11-25");
+  assert.equal(arabic.firstSessionDate, "2026-12-23");
   assert.equal(arabic.lastSessionDate, "2027-05-26");
   assert.equal(
     new Date(`${arabic.lastSessionDate}T12:00:00Z`).getUTCDay(),
@@ -46,7 +46,13 @@ test("event data opens Arabic class registration and keeps five placeholders clo
     arabic.paymentUrl,
     "https://buy.stripe.com/7sYbJ0bCs8Yjb045oX08g01"
   );
-  assert.equal(arabic.firstPaymentDue, "November 20, 2026, 11:59 PM");
+  assert.equal(arabic.firstPaymentDue, "December 20, 2026, 11:59 PM");
+  assert.equal(arabic.courseDateRangeLabel, "December 23, 2026 – May 26, 2027");
+  assert.equal(
+    arabic.details.find(([label]) => label === "Registration cutoff")[1],
+    "December 20, 2026, 11:59 PM"
+  );
+  assert.match(arabic.faq[1].answer, /December 20, 2026, 11:59 PM/);
   assert.equal(
     arabic.details.find(([label]) => label === "Current level")[1],
     "Level 1 | Egyptian Arabic · Beginner"
@@ -133,7 +139,7 @@ test("class session dates must be future weekly dates from the first session", (
 test("registration stays closed until every policy and capacity is set", () => {
   const event = {
     kind: "featured",
-    firstSessionDate: "2026-11-25",
+    firstSessionDate: "2026-12-23",
     priceInCents: 1100,
     currency: "USD",
     registrationEnabled: true,

@@ -81,12 +81,12 @@
       enrollmentNotice:
         "To be considered for enrollment, students must complete both the registration form and course payment. Enrollment is subject to confirmation and seat availability.",
       scheduleLabel: "Wednesdays | 4:00–5:00 PM Eastern",
-      courseDateRangeLabel: "November 25, 2026 – May 26, 2027",
+      courseDateRangeLabel: "December 23, 2026 – May 26, 2027",
       feeSummary: "$11 per class or $40 per month",
       availabilityLabel: "Limited to 15 students",
       cardFacts: [
         "Wednesdays | 4:00–5:00 PM Eastern",
-        "November 25, 2026 – May 26, 2027",
+        "December 23, 2026 – May 26, 2027",
         "$11 per class or $40 per month",
         "Limited to 15 students"
       ],
@@ -101,12 +101,12 @@
         ["Current level", "Level 1 | Egyptian Arabic · Beginner"],
         ["Focus", "Conversational Egyptian Arabic"],
         ["Schedule", "Wednesdays, 4:00–5:00 PM Eastern"],
-        ["Dates", "November 25, 2026–May 26, 2027"],
+        ["Dates", "December 23, 2026–May 26, 2027"],
         ["Format", "In-person group learning with live virtual instruction from an Egyptian teacher"],
         ["Location", "Cleveland, Ohio, exact address provided privately to confirmed participants"],
         ["Availability", "Limited to 15 students"],
         ["Fees", "$11 per class or $40 per month"],
-        ["First payment deadline", "November 20, 2026, 11:59 PM"]
+        ["Registration cutoff", "December 20, 2026, 11:59 PM"]
       ],
       benefitsIntro:
         "Egyptian Arabic is one of the most widely understood Arabic dialects, largely due to Egypt's media and cultural influence. It is a distinct spoken dialect—not the same as Modern Standard Arabic or Qur'anic Arabic—and familiarity varies among speakers.",
@@ -158,7 +158,7 @@
         {
           question: "What are the fees, and what do I need to do to be considered?",
           answer:
-            "The fee is $11 per class or $40 per month. Complete both the registration form and course payment by November 20, 2026, 11:59 PM. Payment does not guarantee enrollment; confirmation depends on availability."
+            "The fee is $11 per class or $40 per month. Complete both the registration form and course payment by December 20, 2026, 11:59 PM. Payment does not guarantee enrollment; confirmation depends on availability."
         },
         {
           question: "Where do classes meet?",
@@ -174,7 +174,7 @@
       format:
         "In-person group learning with live virtual instruction from an Egyptian teacher",
       location: "Cleveland, Ohio",
-      firstSessionDate: "2026-11-25",
+      firstSessionDate: "2026-12-23",
       lastSessionDate: "2027-05-26",
       weekday: "Wednesday",
       startTime: "4:00 PM",
@@ -185,7 +185,7 @@
       monthlyPriceInCents: 4000,
       currency: "USD",
       capacityPerSession: 15,
-      firstPaymentDue: "November 20, 2026, 11:59 PM",
+      firstPaymentDue: "December 20, 2026, 11:59 PM",
       registrationPolicy: null,
       registrationEnabled: false,
       statusLabel: "Registration Open",
