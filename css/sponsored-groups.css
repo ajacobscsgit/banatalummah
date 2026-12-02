@@ -186,6 +186,12 @@
   padding: 19px;
 }
 
+.cohort-primary .cohort-panel-inner {
+  grid-template-columns: minmax(200px, 0.9fr) minmax(250px, 1fr) minmax(250px, 1fr);
+  gap: 24px;
+  padding: 22px;
+}
+
 .cohort-group-photo {
   overflow: hidden;
   margin: 0;
@@ -263,6 +269,10 @@
   min-width: 0;
 }
 
+.cohort-primary .member-card.is-expanded {
+  grid-column: 1 / -1;
+}
+
 .member-trigger {
   display: flex;
   width: 100%;
@@ -299,11 +309,27 @@
   object-fit: cover;
 }
 
+.cohort-primary .member-trigger {
+  gap: 10px;
+  padding: 6px;
+}
+
+.cohort-primary .member-portrait {
+  width: 60px;
+  height: 60px;
+  flex-basis: 60px;
+  border-radius: 9px;
+}
+
 .member-name {
   overflow-wrap: anywhere;
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.3;
+}
+
+.cohort-primary .member-name {
+  font-size: 0.8rem;
 }
 
 .member-profile {
@@ -316,6 +342,31 @@
   background: #fffaf6;
   font-size: 0.72rem;
   line-height: 1.55;
+}
+
+.cohort-primary .member-profile {
+  padding: 10px 11px 30px;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.cohort-primary .member-profile-tagline {
+  margin: 0 0 7px;
+  color: var(--stories-green);
+  font-size: 0.78rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.cohort-primary .member-profile-bio {
+  margin: 0;
+}
+
+.cohort-primary .member-profile-status {
+  margin: 0;
+  color: #6f615d;
+  font-style: italic;
 }
 
 .member-profile[hidden] {
@@ -760,6 +811,10 @@
     grid-template-columns: minmax(180px, 0.8fr) minmax(240px, 1.2fr);
   }
 
+  .cohort-primary .cohort-panel-inner {
+    grid-template-columns: minmax(180px, 0.8fr) minmax(240px, 1.2fr);
+  }
+
   .cohort-members {
     grid-column: 1 / -1;
   }
@@ -807,6 +862,12 @@
   }
 
   .cohort-panel-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding: 14px;
+  }
+
+  .cohort-primary .cohort-panel-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 15px;
     padding: 14px;
@@ -912,6 +973,21 @@
 
   .member-name {
     font-size: 0.67rem;
+  }
+
+  .cohort-primary .member-trigger {
+    gap: 7px;
+    padding: 5px 3px;
+  }
+
+  .cohort-primary .member-portrait {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+
+  .cohort-primary .member-name {
+    font-size: 0.72rem;
   }
 
   .album-gallery {

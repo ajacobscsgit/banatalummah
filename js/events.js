@@ -434,6 +434,12 @@
       hideUnavailableImage(featuredImage);
       featuredImage.src = featuredEvent.coverImage;
     }
+    const featuredFacts = document.getElementById("featured-event-facts");
+    if (featuredFacts && featuredEvent?.cardFacts) {
+      featuredFacts.replaceChildren(
+        ...featuredEvent.cardFacts.map(fact => createElement("li", "", fact))
+      );
+    }
 
     const heroVideo = document.getElementById("events-hero-video");
     const heroFallback = document.querySelector(".events-hero-fallback");
@@ -747,7 +753,7 @@
     section.appendChild(createElement(
       "p",
       "event-dropoff-location",
-      event.dropoffLocation || "Drop-Off Location Coming Soon"
+      event.dropoffLocation || "Donation drop-off location to be announced."
     ));
     const schedule = createElement("div", "event-dropoff-schedule");
     event.dropoffSchedule.forEach(item => {
@@ -1017,7 +1023,7 @@
     section.appendChild(createElement(
       "p",
       "event-participation-intro",
-      "For item donations, choose a preferred Tuesday or Thursday drop-off. The exact location will be shared once finalized."
+      `For item donations, choose a preferred ${event.dropoffDays.join(" or ")} drop-off at ${event.dropoffLocation}. Select a time below.`
     ));
     section.appendChild(createDonationDeadlineNotice(event));
     section.appendChild(createParticipationForm(event));

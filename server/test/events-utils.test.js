@@ -75,7 +75,15 @@ test("community giveaway is featured and includes donation details", () => {
   assert.equal(giveaway.featured, true);
   assert.equal(giveaway.title, "Community Giveaway & Donation Drive");
   assert.equal(giveaway.donationDeadline, "2026-12-10");
-  assert.equal(giveaway.dropoffLocation, "Drop-Off Location Coming Soon");
+  assert.equal(
+    giveaway.dropoffLocation,
+    "Masjid Al Noor, 1255 E. 99th Street, Cleveland, OH 44108"
+  );
+  assert.deepEqual(giveaway.dropoffDays, ["Tuesday", "Thursday"]);
+  assert.equal(
+    giveaway.details.find(([label]) => label === "Giveaway location")[1],
+    "Payne Avenue, across from the Norma Herr Women's Center. Center address: 2227 Payne Avenue, Cleveland, OH 44114."
+  );
   assert.equal(giveaway.donationUrl, "donate.html");
   assert.equal(giveaway.participationFormEnabled, true);
   assert.equal(giveaway.dropoffSchedule.length, 4);

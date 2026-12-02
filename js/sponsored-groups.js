@@ -118,6 +118,7 @@
       trigger.type = "button";
       trigger.setAttribute("aria-expanded", "false");
       trigger.setAttribute("aria-controls", profileId);
+      trigger.setAttribute("aria-label", `View profile for ${member.name}`);
 
       if (member.image) {
         const portrait = element("img", "member-portrait");
@@ -132,14 +133,30 @@
         trigger.appendChild(initials);
       }
 
-      trigger.appendChild(element("span", "member-name", member.name));
-      const profile = element("div", "member-profile", member.biography);
+      const name = element("span", "member-name", member.name);
+      name.id = `${profileId}-name`;
+      trigger.appendChild(name);
+      const profile = element("div", "member-profile");
       profile.id = profileId;
       profile.hidden = true;
+      profile.setAttribute("role", "region");
+      profile.setAttribute("aria-labelledby", name.id);
+      if (member.tagline) {
+        profile.appendChild(element("p", "member-profile-tagline", member.tagline));
+      }
+      if (member.biography) {
+        profile.appendChild(element("p", "member-profile-bio", member.biography));
+      } else {
+        profile.classList.add("member-profile-pending");
+        profile.appendChild(
+          element("p", "member-profile-status", member.biographyStatus || "Biography pending approved member details.")
+        );
+      }
       const closeProfile = element("button", "member-profile-close", "Close profile");
       closeProfile.type = "button";
       closeProfile.addEventListener("click", () => {
         profile.hidden = true;
+        card.classList.remove("is-expanded");
         trigger.setAttribute("aria-expanded", "false");
         openMemberProfile = null;
         trigger.focus();
@@ -149,11 +166,13 @@
         if (openMemberProfile && openMemberProfile !== trigger) {
           openMemberProfile.setAttribute("aria-expanded", "false");
           document.getElementById(openMemberProfile.getAttribute("aria-controls")).hidden = true;
+          openMemberProfile.closest(".member-card").classList.remove("is-expanded");
         }
 
         const expanded = trigger.getAttribute("aria-expanded") === "true";
         profile.hidden = expanded;
         trigger.setAttribute("aria-expanded", String(!expanded));
+        card.classList.toggle("is-expanded", !expanded);
         openMemberProfile = expanded ? null : trigger;
       });
 
@@ -227,6 +246,7 @@
           openMemberProfile.setAttribute("aria-expanded", "false");
           const profile = document.getElementById(openMemberProfile.getAttribute("aria-controls"));
           if (profile) profile.hidden = true;
+          openMemberProfile.closest(".member-card").classList.remove("is-expanded");
           openMemberProfile = null;
         }
       });
