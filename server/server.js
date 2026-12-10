@@ -400,8 +400,8 @@ async function sendEventParticipationNotification({
       `Phone: ${phone || "Not provided"}\n` +
       `Participation: ${participation}\n` +
       `Items: ${itemList}\n` +
-      `Preferred drop-off day: ${dropoffDayLabel}\n` +
-      `Preferred drop-off time: ${dropoffTimeLabel}\n` +
+      `Preferred pickup day: ${dropoffDayLabel}\n` +
+      `Preferred pickup time: ${dropoffTimeLabel}\n` +
       `Quantity: ${quantityLabel}\n` +
       `Notes: ${notesLabel}\n`,
     html:
@@ -416,8 +416,8 @@ async function sendEventParticipationNotification({
       `<tr><td style="padding:8px;border-bottom:1px solid #e7dfd1"><strong>Phone</strong></td><td style="padding:8px;border-bottom:1px solid #e7dfd1">${escapeHTML(phone || "Not provided")}</td></tr>` +
       `<tr><td style="padding:8px;border-bottom:1px solid #e7dfd1"><strong>Participation</strong></td><td style="padding:8px;border-bottom:1px solid #e7dfd1">${escapeHTML(participation)}</td></tr>` +
       `<tr><td style="padding:8px;border-bottom:1px solid #e7dfd1"><strong>Items</strong></td><td style="padding:8px;border-bottom:1px solid #e7dfd1">${escapeHTML(itemList)}</td></tr>` +
-      `<tr><td style="padding:8px;border-bottom:1px solid #e7dfd1"><strong>Drop-off day</strong></td><td style="padding:8px;border-bottom:1px solid #e7dfd1">${escapeHTML(dropoffDayLabel)}</td></tr>` +
-      `<tr><td style="padding:8px;border-bottom:1px solid #e7dfd1"><strong>Drop-off time</strong></td><td style="padding:8px;border-bottom:1px solid #e7dfd1">${escapeHTML(dropoffTimeLabel)}</td></tr>` +
+      `<tr><td style="padding:8px;border-bottom:1px solid #e7dfd1"><strong>Pickup day</strong></td><td style="padding:8px;border-bottom:1px solid #e7dfd1">${escapeHTML(dropoffDayLabel)}</td></tr>` +
+      `<tr><td style="padding:8px;border-bottom:1px solid #e7dfd1"><strong>Pickup time</strong></td><td style="padding:8px;border-bottom:1px solid #e7dfd1">${escapeHTML(dropoffTimeLabel)}</td></tr>` +
       `<tr><td style="padding:8px;border-bottom:1px solid #e7dfd1"><strong>Quantity</strong></td><td style="padding:8px;border-bottom:1px solid #e7dfd1">${escapeHTML(quantityLabel)}</td></tr>` +
       `<tr><td style="padding:8px;border-bottom:1px solid #e7dfd1"><strong>Notes</strong></td><td style="padding:8px;border-bottom:1px solid #e7dfd1">${escapeHTML(notesLabel)}</td></tr>` +
       `</table>` +

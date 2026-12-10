@@ -748,12 +748,12 @@
 
     const section = createElement("section", "event-detail-section event-dropoff");
     section.appendChild(
-      createSectionHeading("Donation Drop-Off", "Physical donations")
+      createSectionHeading("Donation Pickup", "Physical donations")
     );
     section.appendChild(createElement(
       "p",
       "event-dropoff-location",
-      event.dropoffLocation || "Donation drop-off location to be announced."
+      event.dropoffLocation || "Donation pickup location to be announced."
     ));
     const schedule = createElement("div", "event-dropoff-schedule");
     event.dropoffSchedule.forEach(item => {
@@ -854,7 +854,7 @@
       itemsGroup.appendChild(option);
     });
 
-    const dayLabel = createElement("label", "", "Preferred drop-off day");
+    const dayLabel = createElement("label", "", "Preferred pickup day");
     const daySelect = document.createElement("select");
     daySelect.name = "dropoffDay";
     daySelect.id = "participation-dropoffDay";
@@ -865,7 +865,7 @@
       daySelect.appendChild(option);
     });
 
-    const timeLabel = createElement("label", "", "Preferred drop-off time");
+    const timeLabel = createElement("label", "", "Preferred pickup time");
     const timeSelect = document.createElement("select");
     timeSelect.name = "dropoffTime";
     timeSelect.id = "participation-dropoffTime";
@@ -1023,7 +1023,7 @@
     section.appendChild(createElement(
       "p",
       "event-participation-intro",
-      `For item donations, choose a preferred ${event.dropoffDays.join(" or ")} drop-off at ${event.dropoffLocation}. Select a time below.`
+      `For item donations, choose a preferred ${event.dropoffDays.join(" or ")} pickup. ${event.dropoffLocation} Select a time below.`
     ));
     section.appendChild(createDonationDeadlineNotice(event));
     section.appendChild(createParticipationForm(event));

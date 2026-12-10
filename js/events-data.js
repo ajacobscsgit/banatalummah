@@ -17,9 +17,9 @@
       cardFacts: [
         "Sunday, December 13, 2026",
         "12:00 PM",
-        "Giveaway: Payne Avenue, across from the Norma Herr Women's Center. Center address: 2227 Payne Avenue, Cleveland, OH 44114.",
+        "Giveaway: Ivanhoe Rd & Halliday Ave, Cleveland, OH 44110, Vacant Lot.",
         "Donation deadline: December 10",
-        "Tuesday/Thursday drop-offs: Masjid Al Noor, 1255 E. 99th Street, Cleveland, OH 44108"
+        "Tuesday/Thursday pickups: Available within a 25-minute radius of 44114. Home pickup."
       ],
       coverImage: "assets/images/events/BAU-giveaway.png",
       coverAlt: "Community Giveaway and Donation Drive",
@@ -31,12 +31,12 @@
       details: [
         ["Event date", "Sunday, December 13, 2026"],
         ["Time", "12:00 PM (Noon)"],
-        ["Giveaway location", "Payne Avenue, across from the Norma Herr Women's Center. Center address: 2227 Payne Avenue, Cleveland, OH 44114."],
+        ["Giveaway location", "Ivanhoe Rd & Halliday Ave, Cleveland, OH 44110, Vacant Lot"],
         ["Donation deadline", "Thursday, December 10, 2026"]
       ],
       donationDeadline: "2026-12-10",
       donationDeadlineLabel: "December 10, 2026",
-      dropoffLocation: "Masjid Al Noor, 1255 E. 99th Street, Cleveland, OH 44108",
+      dropoffLocation: "Pickup available within a 25-minute radius of 44114. Home pickup.",
       dropoffDays: ["Tuesday", "Thursday"],
       dropoffSchedule: [
         "Tuesday at 12:00 PM",

@@ -1375,6 +1375,27 @@ p {
   font-size: 0.8rem;
 }
 
+.footer-nav a.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-primary-dark);
+  text-decoration: none;
+  transition:
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.footer-nav a.footer-contact-link:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  text-decoration: none;
+}
+
 .footer-nav a:hover {
   color: var(--color-primary);
   text-decoration: underline;
@@ -1392,24 +1413,66 @@ p {
   font-size: 0.75rem;
 }
 
+.footer-community-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.footer-community-link:hover {
+  border-color: var(--color-primary-dark);
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.footer-community-link:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 4px;
+}
+
 #social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 10px;
 }
 
 #social-links a {
   display: inline-flex;
   align-items: center;
+  min-height: 42px;
   gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--color-primary-dark);
   font-size: 0.82rem;
   text-decoration: none;
   text-underline-offset: 4px;
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    transform var(--transition);
 }
 
 #social-links a:hover {
-  text-decoration: underline;
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  transform: translateY(-2px);
 }
 
 .social-icon {
