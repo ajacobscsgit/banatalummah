@@ -645,22 +645,6 @@ p {
   text-transform: uppercase;
 }
 
-.home-title {
-  margin-bottom: 10px;
-  color: #f7f3ee;
-  font-size: clamp(2.375rem, 3.2vw, 2.75rem);
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-}
-
-.home-intro {
-  max-width: 900px;
-  margin-bottom: 16px;
-  color: rgba(237, 243, 238, 0.9);
-  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
-  line-height: 1.55;
-}
-
 .section-divider {
   width: 100%;
   height: 1px;
@@ -700,40 +684,22 @@ p {
   line-height: 1.55;
 }
 
-.initiative-amount {
-  margin: 12px 0;
-  color: #f7f3ee;
-  font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 2.5vw, 2.125rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.initiative-amount span {
-  display: block;
-  margin-top: 5px;
-  color: rgba(247, 243, 238, 0.8);
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
 .home-progress {
-  width: min(100%, 560px);
-  height: 10px;
-  margin: 0 0 6px;
+  width: 100%;
+  height: 16px;
+  margin: 14px 0 7px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 42, 33, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .home-progress-bar {
-  width: 32%;
+  width: 0;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #d9bf86 0%, #ebd7a6 100%);
+  transition: width 0.6s ease;
 }
 
 .fundraising-progress-summary {
@@ -745,9 +711,97 @@ p {
   line-height: 1.5;
 }
 
+.home-progress-layout {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px 22px;
+  width: min(100%, 900px);
+  margin: 18px 0;
+}
+
+.home-progress-layout.is-unavailable {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home-progress-donut {
+  --fundraising-progress: 0%;
+
+  display: grid;
+  width: 120px;
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    #d9bf86 0 var(--fundraising-progress),
+    rgba(20, 42, 33, 0.68) var(--fundraising-progress) 100%
+  );
+}
+
+.home-progress-donut[hidden],
+.home-progress-data[hidden] {
+  display: none;
+}
+
+.home-progress-donut-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(29, 49, 45, 0.94);
+}
+
 .home-progress-percent {
-  margin: 0 0 12px;
+  color: #f7f3ee;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.home-progress-label {
+  color: rgba(247, 243, 238, 0.82);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.home-fundraising-figures {
+  min-width: 0;
+  align-self: center;
+}
+
+.home-fundraising-raised {
+  margin: 0;
+  color: #f7f3ee;
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.home-fundraising-goal {
+  margin: 4px 0 0;
+  color: rgba(247, 243, 238, 0.88);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.home-fundraising-goal strong {
+  color: #d7c08c;
+  font-weight: 600;
+}
+
+.home-progress-data {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.home-fundraising-remaining {
+  margin: 0;
   color: rgba(247, 243, 238, 0.9);
+  font-size: 0.84rem;
+  line-height: 1.5;
 }
 
 .fundraising-progress-detail {
@@ -800,18 +854,26 @@ p {
     padding-block: 24px 20px;
   }
 
+  .home-progress-layout {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .home-progress-donut {
+    width: 96px;
+  }
+
+  .home-progress-data {
+    grid-column: 1 / -1;
+  }
+
+  .home-progress {
+    margin-top: 4px;
+  }
+
   .home-kicker {
     font-size: 0.62rem;
     letter-spacing: 0.09em;
-  }
-
-  .home-title {
-    font-size: clamp(1.75rem, 7vw, 2rem);
-  }
-
-  .home-intro {
-    font-size: 0.95rem;
-    margin-bottom: 14px;
   }
 
   .initiative-title {
@@ -827,6 +889,25 @@ p {
     width: 100%;
     justify-content: center;
     text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-progress-layout {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .home-progress-donut {
+    width: 80px;
+  }
+
+  .home-progress-percent {
+    font-size: 1.3rem;
+  }
+
+  .home-fundraising-raised {
+    font-size: clamp(1.45rem, 6.8vw, 1.8rem);
   }
 }
 
@@ -3225,7 +3306,7 @@ p {
 }
 
 /* ==========================================
-   STORY VIDEO SECTION
+   STORY VIDEO, MISSION & CURRENT PHASE
 ========================================== */
 
 .story-video-section {
@@ -3234,30 +3315,115 @@ p {
   border-block: 1px solid var(--color-border);
 }
 
-.story-video-heading {
-  max-width: 670px;
-  margin: 0 auto 35px;
-  text-align: center;
-}
-
-.story-video-heading h2 {
-  margin-bottom: 15px;
-}
-
-.story-video-heading p:last-child {
-  color: var(--color-text-muted);
-  font-size: 0.93rem;
+.story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 52px);
 }
 
 .story-video-container {
-  max-width: 900px;
-  margin-inline: auto;
+  max-width: none;
+  margin: 0;
   overflow: hidden;
-
-  aspect-ratio: 16 / 9;
   background: #18251d;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-soft);
+}
+
+.story-information {
+  min-width: 0;
+}
+
+.mission-block h2,
+.current-phase h2 {
+  margin-bottom: 10px;
+}
+
+.mission-block > p:last-child,
+.phase-intro {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.mission-block > p:last-child {
+  margin-bottom: 0;
+}
+
+.current-phase {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
+}
+
+.phase-intro {
+  margin-bottom: 18px;
+}
+
+.phase-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phase-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.phase-stage:not(:last-child)::after {
+  position: absolute;
+  z-index: 0;
+  top: 14px;
+  right: -30px;
+  left: 14px;
+  border-top: 1px solid var(--color-border);
+  content: "";
+}
+
+.phase-stage-number {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.phase-stage[aria-current="step"] .phase-stage-number {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.phase-stage-title {
+  margin: 12px 0 6px;
+  color: var(--color-primary-dark);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.phase-stage p {
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
 }
 
 .story-video {
@@ -3267,15 +3433,18 @@ p {
   object-fit: contain;
 }
 
-.story-video-footer {
-  margin-top: 28px;
-  text-align: center;
-}
+@media (max-width: 900px) {
+  .story-layout {
+    gap: 28px;
+  }
 
-.story-video-footer p {
-  margin-bottom: 17px;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
+  .phase-stages {
+    gap: 10px;
+  }
+
+  .phase-stage-title {
+    font-size: 0.64rem;
+  }
 }
 
 @media (max-width: 700px) {
@@ -3283,8 +3452,32 @@ p {
     padding-block: 45px;
   }
 
-  .story-video-heading {
-    margin-bottom: 25px;
+  .story-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .story-video-container {
+    width: min(100%, 560px);
+  }
+
+  .phase-stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .phase-stage:not(:last-child)::after {
+    top: 28px;
+    right: auto;
+    bottom: -18px;
+    left: 13px;
+    width: 1px;
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .phase-stage-title {
+    font-size: 0.68rem;
   }
 }
 

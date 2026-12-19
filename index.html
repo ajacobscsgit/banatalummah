@@ -93,7 +93,7 @@
 
   <main id="main">
 
-    <section class="home-landing" aria-labelledby="home-title">
+    <section class="home-landing" aria-labelledby="initiative-title">
       <video
         class="home-video"
         autoplay
@@ -110,45 +110,45 @@
 
       <div class="container home-landing-inner">
 
-        <h1 id="home-title" class="home-title">
-          Supporting the Pursuit of Islamic Knowledge
-        </h1>
-
-        <p class="home-intro">
-          Banat Al-Ummah sponsors groups of Muslim women seeking beneficial Islamic knowledge, fostering
-          education, spiritual growth, and opportunities to give back to their communities.
-        </p>
-
         <div class="initiative-section">
-          <p class="initiative-label">OUR CURRENT INITIATIVE | SUMMER 2027</p>
 
-          <h2 class="initiative-title">Help Sponsor a Journey of Knowledge</h2>
+          <h2 id="initiative-title" class="initiative-title">Laying the Groundwork for Phase One</h2>
 
           <p class="initiative-copy">
-            Support our inaugural group in pursuing Arabic, Qur'an, and Islamic studies abroad, inshaAllah.
+            Give Sadaqah to help us establish the foundation, build partnerships, and prepare for our first cohort.
           </p>
 
-          <div class="initiative-amount">
-            $30,000
-            <span>Fundraising Goal</span>
-          </div>
+          <div class="home-progress-layout" id="home-progress-layout">
+            <div
+              class="home-progress-donut"
+              id="home-progress-donut"
+              role="progressbar"
+              aria-label="Fundraising percentage"
+              aria-valuemin="0"
+              aria-valuemax="100">
+              <div class="home-progress-donut-inner">
+                <span class="home-progress-percent" id="home-progress-percent" aria-live="polite">—</span>
+                <span class="home-progress-label">Funded</span>
+              </div>
+            </div>
 
-          <div
-            class="home-progress"
-            role="progressbar"
-            aria-label="Fundraising progress toward the $30,000 goal"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="0">
-            <div class="home-progress-bar" id="home-progress-bar" aria-hidden="true"></div>
+            <div class="home-fundraising-figures">
+              <p class="home-fundraising-raised" id="home-fundraising-raised">Loading progress…</p>
+              <p class="home-fundraising-goal">Raised of <strong id="home-fundraising-goal">—</strong></p>
+            </div>
+
+            <div class="home-progress-data" id="home-progress-data">
+              <div
+                class="home-progress"
+                role="progressbar"
+                aria-label="Fundraising progress"
+                aria-valuemin="0"
+                aria-valuemax="100">
+                <div class="home-progress-bar" id="home-progress-bar" aria-hidden="true"></div>
+              </div>
+              <p class="home-fundraising-remaining" id="home-fundraising-remaining">— remaining</p>
+            </div>
           </div>
-          <p
-            class="fundraising-progress-summary home-progress-percent"
-            id="home-progress-percent"
-            aria-live="polite"
-          >
-            Loading progress…
-          </p>
 
           <a href="donate.html" class="btn-initiative" data-donate>
             <span aria-hidden="true">♡</span>
@@ -164,34 +164,12 @@
       </div>
     </section>
 
-    <!-- ========================================
-         OUR STORY VIDEO
-    ========================================= -->
-
     <section class="section story-video-section"
       id="watch-our-story"
-      aria-labelledby="story-video-title">
+      aria-label="Our mission and current phase">
 
-      <div class="container">
-
-        <div class="story-video-heading">
-
-          <p class="eyebrow">A Message From Us</p>
-
-          <h2 id="story-video-title">
-            Hear Our Story
-          </h2>
-
-          <p>
-            Learn more about our intentions,
-            our educational goals, and why
-            this journey means so much to us.
-          </p>
-
-        </div>
-
+      <div class="container story-layout">
         <div class="story-video-container">
-
           <video
             class="story-video"
             controls
@@ -207,21 +185,50 @@
             HTML5 video.
 
           </video>
-
         </div>
 
-        <div class="story-video-footer">
+        <div class="story-information">
+          <section class="mission-block" aria-labelledby="mission-title">
+            <p class="eyebrow">Our Mission</p>
+            <h2 id="mission-title">Expanding Access to Islamic Knowledge</h2>
+            <p>
+              To make Islamic and Qur'anic education more accessible for our Muslim community through structured
+              opportunities for learning, growth, and community impact.
+            </p>
+          </section>
 
-          <p>
-            Help us turn this intention
-            into a reality, in shā’ Allāh.
-          </p>
+          <section class="current-phase" aria-labelledby="phase-title">
+            <p class="eyebrow">Our Current Phase</p>
+            <h2 id="phase-title">Laying the Groundwork</h2>
+            <p class="phase-intro">
+              We are currently focused on serving our community, preparing for our initial trip, and establishing
+              the foundation needed to responsibly support our first cohort.
+            </p>
 
-          <a class="btn btn-primary"
-            data-donate href="donate.html">
-            ♡ &nbsp;Support Our Journey
-          </a>
-
+            <ol class="phase-stages">
+              <li class="phase-stage" aria-current="step">
+                <span class="phase-stage-number" aria-hidden="true">01</span>
+                <h3 class="phase-stage-title">Serve the Community</h3>
+                <p>Host programs, events, and initiatives that benefit our local Muslim community.</p>
+              </li>
+              <li class="phase-stage">
+                <span class="phase-stage-number" aria-hidden="true">02</span>
+                <h3 class="phase-stage-title">Prepare the First Trip</h3>
+                <p>
+                  Raise funds to research educational opportunities, visit institutions, establish connections,
+                  and assess what will be needed for future cohorts.
+                </p>
+              </li>
+              <li class="phase-stage">
+                <span class="phase-stage-number" aria-hidden="true">03</span>
+                <h3 class="phase-stage-title">Establish the Program</h3>
+                <p>
+                  Build the partnerships, logistics, and support systems needed to launch and sustain the
+                  educational sponsorship program.
+                </p>
+              </li>
+            </ol>
+          </section>
         </div>
 
       </div>
@@ -233,77 +240,6 @@
       aria-label="Featured event"
       hidden>
       <div class="container featured-event-inner"></div>
-    </section>
-
-    <!-- ========================================
-         OUR DESTINATIONS
-    ========================================= -->
-
-    <section class="section destinations"
-      aria-labelledby="destinations-title">
-
-      <div class="container">
-
-        <p class="eyebrow">Our Destinations</p>
-
-        <h2 id="destinations-title" class="visually-hidden">
-          Where We Hope to Study
-        </h2>
-
-        <div class="destination-grid">
-
-          <!-- Cairo -->
-          <article class="destination-card">
-
-            <img
-              src="assets/images/hero-cairo.jpg"
-              alt="Mosque architecture in Cairo, Egypt"
-              loading="lazy">
-
-            <div class="destination-body">
-
-              <h3>
-                Cairo, Egypt
-                <span aria-label="Egypt">🇪🇬</span>
-              </h3>
-
-              <p class="small">Summer 2027</p>
-
-              <p>
-                Arabic, Qur’an, and Islamic studies
-                at Nile Center in Nasr City.
-              </p>
-
-            </div>
-          </article>
-
-          <!-- Bosnia -->
-          <article class="destination-card">
-
-            <img
-              src="assets/images/hero-bosina.jpg"
-              alt="Scenery in Bosnia and Herzegovina"
-              loading="lazy">
-
-            <div class="destination-body">
-
-              <h3>
-                Bosnia
-                <span aria-label="Bosnia and Herzegovina">🇧🇦</span>
-              </h3>
-
-              <p class="small">Summer 2027</p>
-
-              <p>
-                A Muslimah Qur’an retreat at the
-                Bosnia Institution.
-              </p>
-
-            </div>
-          </article>
-
-        </div>
-      </div>
     </section>
 
     <!-- ========================================

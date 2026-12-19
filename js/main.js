@@ -29,6 +29,14 @@ function initializeFundraisingProgress(totalId, barId, detailId, percentId) {
   const percentLabel = percentId
     ? document.getElementById(percentId)
     : null;
+  const homeProgressLayout = document.getElementById("home-progress-layout");
+  const homeProgressDonut = document.getElementById("home-progress-donut");
+  const homeProgressData = document.getElementById("home-progress-data");
+  const homeProgressRaised = document.getElementById("home-fundraising-raised");
+  const homeProgressGoal = document.getElementById("home-fundraising-goal");
+  const homeProgressRemaining = document.getElementById(
+    "home-fundraising-remaining"
+  );
 
   if (!bar) return;
 
@@ -36,6 +44,14 @@ function initializeFundraisingProgress(totalId, barId, detailId, percentId) {
     style: "currency",
     currency: "USD"
   });
+  const displayMoney = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  const formatHomepageMoney = cents =>
+    displayMoney.format(cents / 100).replace(/\.00$/, "");
 
   fetch(PROGRESS_API_URL)
     .then(response => {
@@ -59,6 +75,7 @@ function initializeFundraisingProgress(totalId, barId, detailId, percentId) {
 
       const percent =
         progress.raisedInCents / progress.goalInCents * 100;
+      const visualPercent = Math.min(percent, 100);
       const raised = money.format(progress.raisedInCents / 100);
       const remaining = money.format(
         Math.max(progress.goalInCents - progress.raisedInCents, 0) / 100
@@ -66,6 +83,38 @@ function initializeFundraisingProgress(totalId, barId, detailId, percentId) {
       const summary =
         `${percent.toFixed(1)}% funded · ${raised} raised · ` +
         `${remaining} to go`;
+
+      if (homeProgressLayout) {
+        homeProgressLayout.classList.remove("is-unavailable");
+      }
+      if (homeProgressDonut) {
+        homeProgressDonut.hidden = false;
+        homeProgressDonut.style.setProperty(
+          "--fundraising-progress",
+          `${visualPercent}%`
+        );
+        homeProgressDonut.setAttribute("aria-valuenow", String(visualPercent));
+        homeProgressDonut.setAttribute("aria-valuetext", summary);
+      }
+      if (homeProgressData) {
+        homeProgressData.hidden = false;
+      }
+      if (homeProgressRaised) {
+        homeProgressRaised.textContent = formatHomepageMoney(
+          progress.raisedInCents
+        );
+      }
+      if (homeProgressGoal) {
+        homeProgressGoal.textContent = formatHomepageMoney(
+          progress.goalInCents
+        );
+      }
+      if (homeProgressRemaining) {
+        const remainingAmount = formatHomepageMoney(
+          Math.max(progress.goalInCents - progress.raisedInCents, 0)
+        );
+        homeProgressRemaining.textContent = `${remainingAmount} remaining`;
+      }
 
       if (total) {
         total.textContent = summary;
@@ -76,11 +125,11 @@ function initializeFundraisingProgress(totalId, barId, detailId, percentId) {
         bar.value = Math.min(progress.raisedInCents, progress.goalInCents);
         bar.setAttribute("aria-valuetext", summary);
       } else {
-        bar.style.width = `${Math.min(percent, 100)}%`;
+        bar.style.width = `${visualPercent}%`;
         if (bar.parentElement) {
           bar.parentElement.setAttribute(
             "aria-valuenow",
-            String(Math.min(percent, 100))
+            String(visualPercent)
           );
           bar.parentElement.setAttribute(
             "aria-valuetext",
@@ -96,7 +145,7 @@ function initializeFundraisingProgress(totalId, barId, detailId, percentId) {
       }
 
       if (percentLabel) {
-        percentLabel.textContent = summary;
+        percentLabel.textContent = `${percent.toFixed(1)}%`;
       }
     })
     .catch(() => {
@@ -106,8 +155,24 @@ function initializeFundraisingProgress(totalId, barId, detailId, percentId) {
       if (detail) {
         detail.textContent = "Visit our support page to check again.";
       }
+      if (homeProgressLayout && homeProgressRaised) {
+        homeProgressLayout.classList.add("is-unavailable");
+        homeProgressRaised.textContent =
+          "Fundraising progress temporarily unavailable.";
+      }
+      if (homeProgressDonut) {
+        homeProgressDonut.hidden = true;
+        homeProgressDonut.removeAttribute("aria-valuenow");
+        homeProgressDonut.setAttribute(
+          "aria-valuetext",
+          "Fundraising progress temporarily unavailable."
+        );
+      }
+      if (homeProgressData) {
+        homeProgressData.hidden = true;
+      }
       if (percentLabel) {
-        percentLabel.textContent = "Progress temporarily unavailable.";
+        percentLabel.textContent = "—";
       }
     });
 }
